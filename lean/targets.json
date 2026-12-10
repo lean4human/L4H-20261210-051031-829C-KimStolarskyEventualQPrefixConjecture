@@ -14,12 +14,12 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "Do there exist a sequence q : ℕ → ℝ and N ≥ 1 with q_n → −4 such that for every n ≥ N, with m = 10^{4n+2}, Q_m(q_n) = 0 and the continued fraction of −q_n begins [4; 75·10^{4n}, 3, ⌈(6m+100)/35⌉, …], where Q_m(x) = x ∑_{j=0}^{m} (4j+1+jx)((j+1)(j−2)+j²x) − x² + x³? The first three displayed fractional parts are nonzero and the remaining tail is unrestricted.",
+          "statement": "Seon-Hong Kim and Kenneth B. Stolarsky ask whether there exist a sequence $q\\colon\\mathbb{N}\\to\\mathbb{R}$ and a natural threshold $N\\ge 1$ with $q_n\\to -4$ such that, for every $n\\ge N$, setting $m=10^{2(2n+1)}=10^{4n+2}$ gives $Q_m(q_n)=0$ and the simple continued fraction of $-q_n$ begins with\n\n$$\\left[4;\\,75\\cdot10^{4n},\\,3,\\,\\left\\lceil\\frac{6m+100}{35}\\right\\rceil,\\,\\ldots\\right]$$\n\nwhere\n\n$$Q_m(x)=x\\sum_{j=0}^{m}(4j+1+jx)\\bigl((j+1)(j-2)+j^2x\\bigr)-x^2+x^3$$\n\nThe first three complete quotients must have nonzero fractional parts. The tail after the fourth digit is unrestricted.",
           "title": "Kim–Stolarsky's eventual Q-prefix conjecture",
           "value": "The conjecture asks whether the Q-root branch can carry the printed four-term continued-fraction prefix eventually along the prescribed rapidly growing parameter sequence."
         },
         "zh": {
-          "statement": "是否存在序列 q : ℕ → ℝ 和满足 N ≥ 1 的自然数阈值，使 q_n → −4，并且对每个 n ≥ N，令 m = 10^{4n+2}，都有 Q_m(q_n) = 0，且 −q_n 的连分数以 [4; 75·10^{4n}, 3, ⌈(6m+100)/35⌉, …] 开头，其中 Q_m(x) = x ∑_{j=0}^{m} (4j+1+jx)((j+1)(j−2)+j²x) − x² + x³？前面三个显示出的分数部分必须非零，第四项之后的尾部不受限制。",
+          "statement": "是否存在数列 $q\\colon\\mathbb{N}\\to\\mathbb{R}$ 和自然数阈值 $N\\ge 1$，使得 $q_n\\to -4$，并且对每个 $n\\ge N$，令 $m=10^{2(2n+1)}=10^{4n+2}$ 后都有 $Q_m(q_n)=0$，且 $-q_n$ 的简单连分数具有如下前缀？\n\n$$\\left[4;\\,75\\cdot10^{4n},\\,3,\\,\\left\\lceil\\frac{6m+100}{35}\\right\\rceil,\\,\\ldots\\right]$$\n\n其中\n\n$$Q_m(x)=x\\sum_{j=0}^{m}(4j+1+jx)\\bigl((j+1)(j-2)+j^2x\\bigr)-x^2+x^3$$\n\n前三个完全商的分数部分必须非零。第四项之后的尾部不受限制。",
           "title": "Kim–Stolarsky 的最终 Q 前缀猜想",
           "value": "该猜想询问 Q 的根分支是否能沿给定的快速增长参数序列最终带有论文所印出的四项连分数前缀。"
         }
@@ -29,11 +29,11 @@
           "Seon-Hong Kim",
           "Kenneth B. Stolarsky"
         ],
-        "locator": "Integers 26 (2026), A98, Remark 3, printed p. 6, third continued-fraction display for xP_{m,o}(x) − x² + x³.",
+        "locator": "Integers 26 (2026), A98, Remark 3, printed p. 6, third continued-fraction display for $xP_{m,o}(x)-x^2+x^3$.",
         "path": "README.md",
-        "prior_credit": "The fixed TrureTuring declaration D5/S1/Depth/ContinuedFractions/KimStolarskyQPrefixRefutation.result refutes this exact existential target at the indices n = 3t + 2. Its Lean source is fixed at dev revision 60e05b8f00446405fcf3d4251896a4c004852ef7. The source paper remains credited as the origin of the conjectural statement.",
-        "revision": "48379264970c9d275b56e8e3b4fad39836da283d",
-        "sha256": "9686ab35fbf15df06831de8ef385156b331a1b57da0568e24c3d5e04ad7ca183"
+        "prior_credit": "The fixed TrureTuring declaration D5/S1/Depth/ContinuedFractions/KimStolarskyQPrefixRefutation.result refutes this exact existential target at the indices $n=3t+2$. Its Lean source is fixed at dev revision 60e05b8f00446405fcf3d4251896a4c004852ef7. The source paper remains credited as the origin of the conjectural statement.",
+        "revision": "a2aee3d5e64d5c8dddb68547f575e2c0ade26e96",
+        "sha256": "82caef0b98cdcd96f97ee145e28bde889807ccea823cb8878d05fd13991e6e2f"
       },
       "state": "preparing",
       "target_digest": "f69c933924667b1f8d40cc1f602eb5d043ff739486aa4e18c1c30a22d041956d"
