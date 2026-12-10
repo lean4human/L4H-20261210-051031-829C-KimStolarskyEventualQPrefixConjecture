@@ -24,6 +24,30 @@
           "value": "该猜想询问 Q 的根分支是否能沿给定的快速增长参数序列最终带有论文所印出的四项连分数前缀。"
         }
       },
+      "review": {
+        "boundary_cases": "The tail includes the threshold. The sum includes zero and m. Only the first three fractional parts must be nonzero.",
+        "correspondence": {
+          "conclusion": "Every index from the threshold onward requires a Q root and the printed four-digit prefix of its negative with valid transitions.",
+          "correspondence": "The source and target agree on the signed root and prefix tests, the natural exponent, inclusive endpoints, floor and ceiling, digit order, and the three nonzero fractional parts needed to reach the fourth digit.",
+          "definitions": "Theorem 1, equation (7) on printed page 5, and the definition below it give the inclusive odd-case sum. The prescribed parameter is at least one million at every admitted index, so the theorem’s condition m ≥ 2 holds.",
+          "hypotheses": "The sequence takes real values on the naturals, tends to minus four and has one natural threshold at least one for the local requirements.",
+          "reviewer": "site-review-5PD5Lb9TjvrzJupN4Ta0bhlQD6rcrrOFLNQvcZipxpY",
+          "scope": "The frozen target covers the odd Q clause. The L and R displays, the even-case remark and the multiple-root spacing question have separate source coordinates.",
+          "source_statement": "Remark 3 on printed page 6 orders the odd-termination displays L, R, then Q. The third display conjectures the four displayed digits for the negative of the near-minus-four root of the expression xP_{m,o}(x)-x^2+x^3."
+        },
+        "dependencies": "The target uses Mathlib. The fixed TrureTuring declaration supplies the negative direction in a separate theorem. Elaboration and proof verification belong to the service and topic CI.",
+        "domains": "Natural indices and parameters, real polynomial inputs and complete quotients, and integer floors and ceilings.",
+        "evidence": {
+          "audit_sha256": "a7066992ebbb6fc45526821b345120aa6216ce33e51500b930e32eacbba0faea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c7531243e08cd436ae241bd4741feb1123124a39548995ba0205efd8ada8c5c"
+        },
+        "nonvacuity": "Every natural threshold leaves arbitrarily large indices. A finite set of successful indices would not establish the eventual assertion.",
+        "preparer": "site-publication-a2aee3d5e64d5c8dddb68547f575e2c0ade26e96",
+        "reviewer": "site-review-5PD5Lb9TjvrzJupN4Ta0bhlQD6rcrrOFLNQvcZipxpY",
+        "source_sha256": "82caef0b98cdcd96f97ee145e28bde889807ccea823cb8878d05fd13991e6e2f",
+        "target_digest": "f69c933924667b1f8d40cc1f602eb5d043ff739486aa4e18c1c30a22d041956d"
+      },
       "source": {
         "authors": [
           "Seon-Hong Kim",
@@ -35,7 +59,7 @@
         "revision": "a2aee3d5e64d5c8dddb68547f575e2c0ade26e96",
         "sha256": "82caef0b98cdcd96f97ee145e28bde889807ccea823cb8878d05fd13991e6e2f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f69c933924667b1f8d40cc1f602eb5d043ff739486aa4e18c1c30a22d041956d"
     }
   }
