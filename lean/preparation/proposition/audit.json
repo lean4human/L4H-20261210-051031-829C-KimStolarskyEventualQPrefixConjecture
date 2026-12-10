@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sequence is defined at zero. Finite initial choices below the threshold preserve convergence.",
+      "clause": "branch",
+      "conclusion": "The selected sequence converges to minus four and must satisfy both indexwise predicates.",
+      "definitions": "Tendsto atTop to the real neighborhood of minus four fixes the root branch discussed on pages 5–6.",
+      "dependencies": "The natural and real domains and the filter-based limit use Mathlib definitions.",
+      "hypotheses": "The natural threshold is at least one, the first index used in the paper.",
+      "nonvacuity": "An eventual natural tail contains arbitrarily large indices for every possible threshold.",
+      "quantifiers": "One real sequence and one natural threshold are chosen before the universal tail index.",
+      "scope_and_credit": "Kim and Stolarsky motivate the branch by the leading coefficient on page 5 and conjecture its Q prefix in Remark 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the parameter is ten to the sixth power, so the paper’s lower bound m ≥ 2 holds throughout the tail. Index zero is outside the tested tail.",
+      "clause": "parameter",
+      "conclusion": "The equation and fourth digit refer to the same qParameter n.",
+      "definitions": "The exponents 2(2n+1) and 4n+2 coincide, so the Lean power equals the printed parameter.",
+      "dependencies": "The parameter uses natural exponentiation and is cast into the reals for the quotient inside the ceiling.",
+      "hypotheses": "The journal starts at n equal to one, and each tested n is at least N, hence at least one.",
+      "nonvacuity": "These powers of ten are unbounded on the natural tail, so this is an asymptotic condition.",
+      "quantifiers": "Each natural n at least N determines one parameter value. There is no independent choice of m.",
+      "scope_and_credit": "Remark 3 chooses this subsequence on printed page 6 for the odd-termination displays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finset.Icc includes j equal to zero and j equal to m. Subtraction at j equal to zero and one is real subtraction.",
+      "clause": "root-expression",
+      "conclusion": "The required equality is qPrefixExpr (qParameter n) (q n) = 0.",
+      "definitions": "The inclusive sum has factors 4j+1+jx and (j+1)(j−2)+j²x. Multiplication by x precedes subtraction of x squared and addition of x cubed.",
+      "dependencies": "Theorem 1, equation (7) on printed page 5, and the inclusive definition of its odd P polynomial immediately below give the product sum used by qPrefixExpr.",
+      "hypotheses": "The argument x is real. The summation index is natural and is cast to real before subtraction.",
+      "nonvacuity": "The trivial root zero cannot realize the first digit four and cannot provide a branch tending to minus four.",
+      "quantifiers": "For every tested n the value q n must be a root of the polynomial at m equal to qParameter n.",
+      "scope_and_credit": "The Q expression uses m. The paper uses the shifted index m+1 for the separate L and R expressions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ellipsis leaves any later tail free. An integer fourth complete quotient can terminate there.",
+      "clause": "printed-prefix",
+      "conclusion": "The floors must equal the four listed digits from the third display of Remark 3.",
+      "definitions": "The list is 4, 75 times ten to the 4n, 3, and the integer ceiling of (6m+100)/35 cast to real.",
+      "dependencies": "The digit list uses qParameter and the integer ceiling. The prefix predicate compares each floor to its corresponding list entry.",
+      "hypotheses": "The input is the negative of q n. The division by thirty-five inside the ceiling is over the reals.",
+      "nonvacuity": "Matching only the first digit is insufficient. An obstruction to the required fourth digit can defeat the assertion.",
+      "quantifiers": "For each index on the tail the four digits must occur in the printed order.",
+      "scope_and_credit": "The journal conjectures this literal Q prefix. The fixed TrureTuring disproof addresses this same prefix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fourth displayed position is zero-based index three. A zero fractional part there is allowed.",
+      "clause": "quotient-boundary",
+      "conclusion": "Under ordinary simple continued-fraction semantics these checks yield the displayed four-digit prefix.",
+      "definitions": "Start with the real input itself. At each step invert the fractional part, and compare the floor to the specified partial quotient.",
+      "dependencies": "Lean uses Int.fract and real inversion for the recurrence. Floors are cast from integers for the list comparison.",
+      "hypotheses": "The first three complete quotients must have nonzero fractional parts to define their successors.",
+      "nonvacuity": "The guards exclude premature termination and prevent totalized real inversion at zero from giving artificial digits.",
+      "quantifiers": "Every index strictly below the list length is checked. The additional guard applies when i+1 is also below the length.",
+      "scope_and_credit": "The recurrence interprets the printed prefix and applies only to the negative of the standalone Q root in this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root and prefix are both required at n equal to N. Below N the sequence values are unconstrained by those predicates.",
+      "clause": "joint-tail",
+      "conclusion": "The selected value must be a Q root whose negative carries all four printed digits.",
+      "definitions": "The root equality takes q n, whereas the digit test takes its negative. Both are indexed by the same n.",
+      "dependencies": "The target uses its five local helper definitions. The refutation is a separate theorem in TrureTuring.",
+      "hypotheses": "The limit selects the near-minus-four real root branch and the same threshold governs both eventual clauses.",
+      "nonvacuity": "The index 3N+2 is always in the claimed tail. The fixed upstream result excludes the root-prefix pair there.",
+      "quantifiers": "One sequence and one threshold govern the same two requirements at every natural index at least N.",
+      "scope_and_credit": "Kim and Stolarsky conjecture the odd Q clause in Remark 3 on printed page 6. At the pinned revision the standalone TrureTuring declaration proves its negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c7531243e08cd436ae241bd4741feb1123124a39548995ba0205efd8ada8c5c",
+  "repository": "lean4human/L4H-20261210-051031-829C-KimStolarskyEventualQPrefixConjecture",
+  "reviewer_operation": "site-review-5PD5Lb9TjvrzJupN4Ta0bhlQD6rcrrOFLNQvcZipxpY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Theorem 1, equation (7) and its inclusive P sum on printed page 5 define the odd Q polynomial. On printed page 6, Remark 3 gives the near-minus-four branch and starts the parameter sequence at n = 1. The source prints the L, R, and Q prefixes in that order. Its third display gives the exact four Q digits, with a ceiling as the fourth digit, for the negative of the root. The frozen bilingual manuscript and Lean target preserve the real sequence, the eventual natural threshold, the signed root and prefix requirements at the same index, and the three nonzero fractional parts needed to reach digit four. The fourth digit may terminate. Kim and Stolarsky proposed this Q clause. The separate fixed TrureTuring result excludes the joint root and prefix requirement at n = 3N+2 for every proposed threshold N.",
+  "source_digest": "82caef0b98cdcd96f97ee145e28bde889807ccea823cb8878d05fd13991e6e2f",
+  "target_id": "proposition"
+}

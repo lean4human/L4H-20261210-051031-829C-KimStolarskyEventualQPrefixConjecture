@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "whether there exist a sequence $q\\colon\\mathbb{N}\\to\\mathbb{R}$ and a natural threshold $N\\ge 1$ with $q_n\\to -4$",
+      "id": "branch",
+      "lean_fragment": "∃ (q : ℕ → ℝ) (N : ℕ),\n    1 ≤ N ∧ Tendsto q atTop (𝓝 (-4))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $n\\ge N$, setting $m=10^{2(2n+1)}=10^{4n+2}$",
+      "id": "parameter",
+      "lean_fragment": "def qParameter (n : ℕ) : ℕ := 10 ^ (4 * n + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where\n\n$$Q_m(x)=x\\sum_{j=0}^{m}(4j+1+jx)\\bigl((j+1)(j-2)+j^2x\\bigr)-x^2+x^3$$",
+      "id": "root-expression",
+      "lean_fragment": "def qPrefixExpr (m : ℕ) (x : ℝ) : ℝ :=\n  x * (∑ j in Finset.Icc 0 m,\n    (4 * (j : ℝ) + 1 + (j : ℝ) * x) *\n      (((j : ℝ) + 1) * ((j : ℝ) - 2) + (j : ℝ) ^ 2 * x)) - x ^ 2 + x ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the simple continued fraction of $-q_n$ begins with\n\n$$\\left[4;\\,75\\cdot10^{4n},\\,3,\\,\\left\\lceil\\frac{6m+100}{35}\\right\\rceil,\\,\\ldots\\right]$$",
+      "id": "printed-prefix",
+      "lean_fragment": "def qDigits (n : ℕ) : List ℝ :=\n  [4, 75 * 10 ^ (4 * n), 3,\n    ((⌈(6 * (qParameter n : ℝ) + 100) / 35⌉ : ℤ) : ℝ)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start with the complete quotient $c_0=-q_n$. The digit at zero-based position $i$ is $\\lfloor c_i\\rfloor$, and $c_{i+1}=1/(c_i-\\lfloor c_i\\rfloor)$ for $i=0,1,2$. These three denominators must be nonzero. Termination at the fourth digit is allowed.",
+      "id": "quotient-boundary",
+      "lean_fragment": "def qCompleteQuotient (x : ℝ) : ℕ → ℝ\n  | 0 => x\n  | i + 1 => (Int.fract (qCompleteQuotient x i))⁻¹\n\ndef qDigits (n : ℕ) : List ℝ :=\n  [4, 75 * 10 ^ (4 * n), 3,\n    ((⌈(6 * (qParameter n : ℝ) + 100) / 35⌉ : ℤ) : ℝ)]\n\ndef qHasPrefix (x : ℝ) (digits : List ℝ) : Prop :=\n  ∀ i (hi : i < digits.length),\n    ((⌊qCompleteQuotient x i⌋ : ℤ) : ℝ) = digits.get ⟨i, hi⟩ ∧\n      (i + 1 < digits.length → Int.fract (qCompleteQuotient x i) ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $n\\ge N$, setting $m=10^{2(2n+1)}=10^{4n+2}$ gives $Q_m(q_n)=0$ and the simple continued fraction of $-q_n$ begins with\n\n$$\\left[4;\\,75\\cdot10^{4n},\\,3,\\,\\left\\lceil\\frac{6m+100}{35}\\right\\rceil,\\,\\ldots\\right]$$",
+      "id": "joint-tail",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (q : ℕ → ℝ) (N : ℕ),\n    1 ≤ N ∧ Tendsto q atTop (𝓝 (-4)) ∧\n      ∀ n, N ≤ n →\n        qPrefixExpr (qParameter n) (q n) = 0 ∧\n          qHasPrefix (-q n) (qDigits n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a2aee3d5e64d5c8dddb68547f575e2c0ade26e96",
+  "reading": {
+    "en": {
+      "contribution": "Formalize the branch converging to minus four and carrying the four literal digits at all indices in a tail of the prescribed subsequence.",
+      "credit": "Seon-Hong Kim and Kenneth B. Stolarsky proposed the prefix in Integers 26 (2026), A98, Remark 3, page 6. TrureTuring later supplied the standalone refutation.",
+      "motivation": "Kim and Stolarsky study the simple continued fractions of negatives of real roots near minus four. The Q clause isolates their third proposed prefix.",
+      "statement": "Seon-Hong Kim and Kenneth B. Stolarsky ask whether there exist a sequence $q\\colon\\mathbb{N}\\to\\mathbb{R}$ and a natural threshold $N\\ge 1$ with $q_n\\to -4$ such that, for every $n\\ge N$, setting $m=10^{2(2n+1)}=10^{4n+2}$ gives $Q_m(q_n)=0$ and the simple continued fraction of $-q_n$ begins with\n\n$$\\left[4;\\,75\\cdot10^{4n},\\,3,\\,\\left\\lceil\\frac{6m+100}{35}\\right\\rceil,\\,\\ldots\\right]$$\n\nwhere\n\n$$Q_m(x)=x\\sum_{j=0}^{m}(4j+1+jx)\\bigl((j+1)(j-2)+j^2x\\bigr)-x^2+x^3$$\n\nThe first three complete quotients must have nonzero fractional parts. The tail after the fourth digit is unrestricted.",
+      "title": "Kim–Stolarsky's eventual Q-prefix conjecture"
+    },
+    "zh": {
+      "contribution": "形式化收敛到负四的实根序列，要求给定子序列的每个充分大指标均具有论文印出的四项前缀。",
+      "credit": "前缀猜想归于 Seon-Hong Kim 与 Kenneth B. Stolarsky，见 Integers 26 (2026), A98 第 6 页备注 3。单独 Q 子句的形式化否证来自 TrureTuring。",
+      "motivation": "Kim 与 Stolarsky 研究趋近负四的实根的相反数具有怎样的简单连分数前缀。本题采用第三个 Q 子句。",
+      "statement": "是否存在数列 $q\\colon\\mathbb{N}\\to\\mathbb{R}$ 和自然数阈值 $N\\ge 1$，使得 $q_n\\to -4$，并且对每个 $n\\ge N$，令 $m=10^{2(2n+1)}=10^{4n+2}$ 后都有 $Q_m(q_n)=0$，且 $-q_n$ 的简单连分数具有如下前缀？\n\n$$\\left[4;\\,75\\cdot10^{4n},\\,3,\\,\\left\\lceil\\frac{6m+100}{35}\\right\\rceil,\\,\\ldots\\right]$$\n\n其中\n\n$$Q_m(x)=x\\sum_{j=0}^{m}(4j+1+jx)\\bigl((j+1)(j-2)+j^2x\\bigr)-x^2+x^3$$\n\n前三个完全商的分数部分必须非零。第四项之后的尾部不受限制。",
+      "title": "Kim–Stolarsky 的最终 Q 前缀猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051031-829C-KimStolarskyEventualQPrefixConjecture",
+  "review_scope": {
+    "boundary_cases": "The tail includes the threshold. The sum includes zero and m. Only the first three fractional parts must be nonzero.",
+    "correspondence": {
+      "conclusion": "Every index from the threshold onward requires a Q root and the printed four-digit prefix of its negative with valid transitions.",
+      "correspondence": "The source and target agree on the signed root and prefix tests, the natural exponent, inclusive endpoints, floor and ceiling, digit order, and the three nonzero fractional parts needed to reach the fourth digit.",
+      "definitions": "Theorem 1, equation (7) on printed page 5, and the definition below it give the inclusive odd-case sum. The prescribed parameter is at least one million at every admitted index, so the theorem’s condition m ≥ 2 holds.",
+      "hypotheses": "The sequence takes real values on the naturals, tends to minus four and has one natural threshold at least one for the local requirements.",
+      "reviewer": "site-review-5PD5Lb9TjvrzJupN4Ta0bhlQD6rcrrOFLNQvcZipxpY",
+      "scope": "The frozen target covers the odd Q clause. The L and R displays, the even-case remark and the multiple-root spacing question have separate source coordinates.",
+      "source_statement": "Remark 3 on printed page 6 orders the odd-termination displays L, R, then Q. The third display conjectures the four displayed digits for the negative of the near-minus-four root of the expression xP_{m,o}(x)-x^2+x^3."
+    },
+    "dependencies": "The target uses Mathlib. The fixed TrureTuring declaration supplies the negative direction in a separate theorem. Elaboration and proof verification belong to the service and topic CI.",
+    "domains": "Natural indices and parameters, real polynomial inputs and complete quotients, and integer floors and ceilings.",
+    "nonvacuity": "Every natural threshold leaves arbitrarily large indices. A finite set of successful indices would not establish the eventual assertion.",
+    "preparer": "site-publication-a2aee3d5e64d5c8dddb68547f575e2c0ade26e96",
+    "reviewer": "site-review-5PD5Lb9TjvrzJupN4Ta0bhlQD6rcrrOFLNQvcZipxpY",
+    "source_sha256": "82caef0b98cdcd96f97ee145e28bde889807ccea823cb8878d05fd13991e6e2f",
+    "target_digest": "f69c933924667b1f8d40cc1f602eb5d043ff739486aa4e18c1c30a22d041956d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seon-Hong Kim",
+      "Kenneth B. Stolarsky"
+    ],
+    "locator": "Integers 26 (2026), A98, Remark 3, printed p. 6, third continued-fraction display for $xP_{m,o}(x)-x^2+x^3$.",
+    "path": "README.md",
+    "prior_credit": "The fixed TrureTuring declaration D5/S1/Depth/ContinuedFractions/KimStolarskyQPrefixRefutation.result refutes this exact existential target at the indices $n=3t+2$. Its Lean source is fixed at dev revision 60e05b8f00446405fcf3d4251896a4c004852ef7. The source paper remains credited as the origin of the conjectural statement.",
+    "revision": "a2aee3d5e64d5c8dddb68547f575e2c0ade26e96",
+    "sha256": "82caef0b98cdcd96f97ee145e28bde889807ccea823cb8878d05fd13991e6e2f"
+  },
+  "source_digest": "82caef0b98cdcd96f97ee145e28bde889807ccea823cb8878d05fd13991e6e2f",
+  "sources": {
+    "README.md": {
+      "sha256": "82caef0b98cdcd96f97ee145e28bde889807ccea823cb8878d05fd13991e6e2f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef qPrefixExpr (m : ℕ) (x : ℝ) : ℝ :=\n  x * (∑ j in Finset.Icc 0 m,\n    (4 * (j : ℝ) + 1 + (j : ℝ) * x) *\n      (((j : ℝ) + 1) * ((j : ℝ) - 2) + (j : ℝ) ^ 2 * x)) - x ^ 2 + x ^ 3\n\ndef qParameter (n : ℕ) : ℕ := 10 ^ (4 * n + 2)\n\ndef qCompleteQuotient (x : ℝ) : ℕ → ℝ\n  | 0 => x\n  | i + 1 => (Int.fract (qCompleteQuotient x i))⁻¹\n\ndef qDigits (n : ℕ) : List ℝ :=\n  [4, 75 * 10 ^ (4 * n), 3,\n    ((⌈(6 * (qParameter n : ℝ) + 100) / 35⌉ : ℤ) : ℝ)]\n\ndef qHasPrefix (x : ℝ) (digits : List ℝ) : Prop :=\n  ∀ i (hi : i < digits.length),\n    ((⌊qCompleteQuotient x i⌋ : ℤ) : ℝ) = digits.get ⟨i, hi⟩ ∧\n      (i + 1 < digits.length → Int.fract (qCompleteQuotient x i) ≠ 0)\n\ndef wishpool_target_prop : Prop :=\n  ∃ (q : ℕ → ℝ) (N : ℕ),\n    1 ≤ N ∧ Tendsto q atTop (𝓝 (-4)) ∧\n      ∀ n, N ≤ n →\n        qPrefixExpr (qParameter n) (q n) = 0 ∧\n          qHasPrefix (-q n) (qDigits n)\n",
+    "state": "preparing",
+    "target_digest": "f69c933924667b1f8d40cc1f602eb5d043ff739486aa4e18c1c30a22d041956d"
+  },
+  "target_id": "proposition"
+}
