@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-051031-829C-KimStolarskyEventualQPrefixConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist a sequence q : ℕ → ℝ and N ≥ 1 with q_n → −4 such that for every n ≥ N, with m = 10^{4n+2}, Q_m(q_n) = 0 and the continued fraction of −q_n begins [4; 75·10^{4n}, 3, ⌈(6m+100)/35⌉, …], where Q_m(x) = x ∑_{j=0}^{m} (4j+1+jx)((j+1)(j−2)+j²x) − x² + x³? The first three displayed fractional parts are nonzero and the remaining tail is unrestricted.",
+          "title": "Kim–Stolarsky's eventual Q-prefix conjecture",
+          "value": "The conjecture asks whether the Q-root branch can carry the printed four-term continued-fraction prefix eventually along the prescribed rapidly growing parameter sequence."
+        },
+        "zh": {
+          "statement": "是否存在序列 q : ℕ → ℝ 和满足 N ≥ 1 的自然数阈值，使 q_n → −4，并且对每个 n ≥ N，令 m = 10^{4n+2}，都有 Q_m(q_n) = 0，且 −q_n 的连分数以 [4; 75·10^{4n}, 3, ⌈(6m+100)/35⌉, …] 开头，其中 Q_m(x) = x ∑_{j=0}^{m} (4j+1+jx)((j+1)(j−2)+j²x) − x² + x³？前面三个显示出的分数部分必须非零，第四项之后的尾部不受限制。",
+          "title": "Kim–Stolarsky 的最终 Q 前缀猜想",
+          "value": "该猜想询问 Q 的根分支是否能沿给定的快速增长参数序列最终带有论文所印出的四项连分数前缀。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Seon-Hong Kim",
+          "Kenneth B. Stolarsky"
+        ],
+        "locator": "Integers 26 (2026), A98, Remark 3, printed p. 6, third continued-fraction display for xP_{m,o}(x) − x² + x³.",
+        "path": "README.md",
+        "prior_credit": "The fixed TrureTuring declaration D5/S1/Depth/ContinuedFractions/KimStolarskyQPrefixRefutation.result refutes this exact existential target at the indices n = 3t + 2. Its Lean source is fixed at dev revision 60e05b8f00446405fcf3d4251896a4c004852ef7. The source paper remains credited as the origin of the conjectural statement.",
+        "revision": "48379264970c9d275b56e8e3b4fad39836da283d",
+        "sha256": "9686ab35fbf15df06831de8ef385156b331a1b57da0568e24c3d5e04ad7ca183"
+      },
+      "state": "preparing",
+      "target_digest": "f69c933924667b1f8d40cc1f602eb5d043ff739486aa4e18c1c30a22d041956d"
+    }
+  }
 }
