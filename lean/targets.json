@@ -32,11 +32,11 @@
         "locator": "Integers 26 (2026), A98, Remark 3, printed p. 6, third continued-fraction display for $xP_{m,o}(x)-x^2+x^3$.",
         "path": "README.md",
         "prior_credit": "The fixed TrureTuring declaration D5/S1/Depth/ContinuedFractions/KimStolarskyQPrefixRefutation.result refutes this exact existential target at the indices $n=3t+2$. Its Lean source is fixed at dev revision 60e05b8f00446405fcf3d4251896a4c004852ef7. The source paper remains credited as the origin of the conjectural statement.",
-        "revision": "a2aee3d5e64d5c8dddb68547f575e2c0ade26e96",
-        "sha256": "82caef0b98cdcd96f97ee145e28bde889807ccea823cb8878d05fd13991e6e2f"
+        "revision": "530f798aa7058786cce5a5a0e6b154f825b7914f",
+        "sha256": "92b7050e5211c5753cb2a187e34e64d6d0bc3883e75ea10acf56365b92005464"
       },
       "state": "preparing",
-      "target_digest": "f69c933924667b1f8d40cc1f602eb5d043ff739486aa4e18c1c30a22d041956d"
+      "target_digest": "56ca7b6ffe6d9d2b16e2aa86eab7fdbce13d8c0b51890d2f0a81f94dd3d083e3"
     }
   }
 }
