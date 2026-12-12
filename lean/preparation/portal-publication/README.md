@@ -22,7 +22,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source or original work
 
-    Seon-Hong Kim and Kenneth B. Stolarsky, A Balanced Three or More-term Generalization of Nicomachus' Identity, Integers 26 (2026), A98, DOI 10.5281/zenodo.21678529. The source PDF is https://math.colgate.edu/~integers/aa98/aa98.pdf. Printed page six, Remark Three, third continued-fraction display for the odd Q expression. The polynomial is defined in Equation Seven of Theorem One on printed page five. The corresponding display appears in Remark Four of the 2025 first preprint.
+    Seon-Hong Kim and Kenneth B. Stolarsky, A Balanced Three or More-term Generalization of Nicomachus' Identity, Integers 26 (2026), A98, DOI 10.5281/zenodo.21678529. The source PDF is https://math.colgate.edu/~integers/aa98/aa98.pdf. Printed page six, Remark Three, third continued-fraction display for the odd Q expression. The polynomial is defined in Equation Seven of Theorem One on printed page five. In arXiv:2511.15133v1 (2025), the same Q clause is the third display of Remark Four (TeX label cfrac5), under the shared conjecture for sufficiently large indices. The defining polynomial is on the right of the first identity in Theorem One and uses the sum immediately below.
 
 ## Definitions and assumptions
 
@@ -36,7 +36,7 @@ Location: Printed page six, Remark Three, third continued-fraction display for t
 
 Trureturing’s fixed declaration refutes the frozen Q clause by ruling out the printed prefix at every index that leaves remainder two on division by three. Kim and Stolarsky gave the Q display as part of their three-prefix conjecture in their first preprint and retained it in the journal article.
 
-Previous manuscript commit: `530f798aa7058786cce5a5a0e6b154f825b7914f`
+Previous manuscript commit: `153ba6f0ebc929fdec50be2e74e06844634836ac`
 
 ## 中文题面
 
@@ -56,4 +56,4 @@ $$Q_m(x)=x\sum_{j=0}^{m}(4j+1+jx)\bigl((j+1)(j-2)+j^2x\bigr)-x^2+x^3$$
 
 ## 中文来源说明
 
-Seon-Hong Kim 与 Kenneth B. Stolarsky，《A Balanced Three or More-term Generalization of Nicomachus' Identity》，Integers 26 (2026), A98，DOI 10.5281/zenodo.21678529。印刷第六页备注三，奇终止情形 Q 表达式的第三个连分数展示。多项式定义见印刷第五页定理一的式七。相应的展示见二零二五年首版预印本的备注四。
+Seon-Hong Kim 与 Kenneth B. Stolarsky，《A Balanced Three or More-term Generalization of Nicomachus' Identity》，Integers 26 (2026), A98，DOI 10.5281/zenodo.21678529。印刷第六页备注三，奇终止情形 Q 表达式的第三个连分数展示。多项式定义见印刷第五页定理一的式七。在 arXiv:2511.15133v1（二零二五年）中，备注四（TeX 标签 cfrac5）的第三个展示给出同一 Q 子句，三项展示共用作者关于充分大指标的猜想引句。多项式由定理一首个恒等式的右侧及紧随其后的求和式定义。
