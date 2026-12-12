@@ -10,7 +10,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Original statement
 
-    Seon-Hong Kim and Kenneth B. Stolarsky ask whether there exist a sequence $q\colon\mathbb{N}\to\mathbb{R}$ and a natural threshold $N\ge 1$ with $q_n\to -4$ such that, for every $n\ge N$, setting $m=10^{2(2n+1)}=10^{4n+2}$ gives $Q_m(q_n)=0$ and the simple continued fraction of $-q_n$ begins with
+    Consider the Q clause of the three-prefix conjecture of Seon-Hong Kim and Kenneth B. Stolarsky. The question is whether there exist a sequence $q\colon\mathbb{N}\to\mathbb{R}$ and a natural threshold $N\ge 1$ with $q_n\to -4$ such that, for every $n\ge N$, setting $m=10^{2(2n+1)}=10^{4n+2}$ gives $Q_m(q_n)=0$ and the simple continued fraction of $-q_n$ begins with
     
     $$\left[4;\,75\cdot10^{4n},\,3,\,\left\lceil\frac{6m+100}{35}\right\rceil,\,\ldots\right]$$
     
@@ -22,7 +22,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source or original work
 
-    Seon-Hong Kim and Kenneth B. Stolarsky, A Balanced Three or More-term Generalization of Nicomachus' Identity, Integers 26 (2026), A98, DOI 10.5281/zenodo.21678529. The source PDF is https://math.colgate.edu/~integers/aa98/aa98.pdf.
+    Seon-Hong Kim and Kenneth B. Stolarsky, A Balanced Three or More-term Generalization of Nicomachus' Identity, Integers 26 (2026), A98, DOI 10.5281/zenodo.21678529. The source PDF is https://math.colgate.edu/~integers/aa98/aa98.pdf. Printed page six, Remark Three, third continued-fraction display for the odd Q expression. The polynomial is defined in Equation Seven of Theorem One on printed page five. The corresponding display appears in Remark Four of the 2025 first preprint.
 
 ## Definitions and assumptions
 
@@ -32,11 +32,11 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 Authors: Seon-Hong Kim, Kenneth B. Stolarsky
 
-Location: Integers 26 (2026), A98, Remark 3, printed p. 6, third continued-fraction display for $xP_{m,o}(x)-x^2+x^3$.
+Location: Printed page six, Remark Three, third continued-fraction display for the odd Q expression. The polynomial is defined in Equation Seven of Theorem One on printed page five.
 
-The fixed TrureTuring declaration D5/S1/Depth/ContinuedFractions/KimStolarskyQPrefixRefutation.result refutes this exact existential target at the indices $n=3t+2$. Its Lean source is fixed at dev revision 60e05b8f00446405fcf3d4251896a4c004852ef7. The source paper remains credited as the origin of the conjectural statement.
+Trureturing’s fixed declaration refutes the frozen Q clause by ruling out the printed prefix at every index that leaves remainder two on division by three. Kim and Stolarsky gave the Q display as part of their three-prefix conjecture in their first preprint and retained it in the journal article.
 
-Previous manuscript commit: `a2aee3d5e64d5c8dddb68547f575e2c0ade26e96`
+Previous manuscript commit: `530f798aa7058786cce5a5a0e6b154f825b7914f`
 
 ## 中文题面
 
@@ -53,3 +53,7 @@ $$Q_m(x)=x\sum_{j=0}^{m}(4j+1+jx)\bigl((j+1)(j-2)+j^2x\bigr)-x^2+x^3$$
 ## 中文假设
 
 指标 $n$ 为自然数，$q_n$ 为实数。对每个 $n\ge N$，参数为 $m=10^{4n+2}$，定义 $Q_m$ 的求和包含端点 $j=0$ 与 $j=m$。令初始完全商为 $c_0=-q_n$。第 $i$ 个位置（从零开始）的部分商为 $\lfloor c_i\rfloor$，且对 $i=0,1,2$，有 $c_{i+1}=1/(c_i-\lfloor c_i\rfloor)$。这三个分母均须非零。允许在第四项终止。
+
+## 中文来源说明
+
+Seon-Hong Kim 与 Kenneth B. Stolarsky，《A Balanced Three or More-term Generalization of Nicomachus' Identity》，Integers 26 (2026), A98，DOI 10.5281/zenodo.21678529。印刷第六页备注三，奇终止情形 Q 表达式的第三个连分数展示。多项式定义见印刷第五页定理一的式七。相应的展示见二零二五年首版预印本的备注四。
