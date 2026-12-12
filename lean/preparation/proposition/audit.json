@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first index covered is the threshold itself and the sequence is total, so its finite initial segment is immaterial to the asserted limit and eventually required properties.",
+      "clause": "eventual-root-branch",
+      "conclusion": "For each eligible index the very same sequence value satisfies the polynomial equation and supplies the sign-reversed continued-fraction input.",
+      "definitions": "The sequence has real values and the Lean filter limit at infinity expresses convergence to the real number minus four on natural indices.",
+      "dependencies": "Mathlib supplies natural numbers, real numbers, and the filter notion of convergence used in the target.",
+      "hypotheses": "The threshold must be at least one, the sequence must converge, and a given index enters the eventual assertion once it reaches that threshold.",
+      "nonvacuity": "A finite natural threshold leaves infinitely many eligible indices, and explicit existence of the branch prevents vacuous truth through an empty root hypothesis.",
+      "quantifiers": "The sequence and the threshold are chosen first, and the root and prefix requirements then range over every natural index at or above the threshold.",
+      "scope_and_credit": "The near-root discussion on page five and the large-index sentence on page six are due to Seon-Hong Kim and Kenneth B. Stolarsky.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closed interval includes both endpoints, in particular zero, where the first factor is one and the second factor is minus two.",
+      "clause": "odd-q-polynomial",
+      "conclusion": "The input multiplies the whole sum. The expression then subtracts the square and adds the cube of the input, matching the right side of Equation Seven.",
+      "definitions": "The factors are four times the summation index plus one plus its product with the input, and the product of the shifted indices plus the index squared times the input.",
+      "dependencies": "This definition uses Mathlib finite interval sums and the coercion from a natural summation index to a real coefficient.",
+      "hypotheses": "All coefficients and operations in the summand use real arithmetic, so subtracting two from the summation index keeps the negative boundary values.",
+      "nonvacuity": "The polynomial is defined through a finite nonempty sum for each used parameter, and the separate eventual clause requires its evaluation to vanish.",
+      "quantifiers": "The definition applies to every natural parameter and real input, and the bound variable runs over every integer index from zero to the parameter within the naturals.",
+      "scope_and_credit": "Equation Seven and the sum immediately below it describe the odd termination expression selected by the third conjectured display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lowest possible eligible index is one, which gives a parameter of a million and satisfies the journal theorem’s lower bound of two.",
+      "clause": "parameter-subsequence",
+      "conclusion": "The resulting parameter is the one used in the root equation and, after conversion to a real, in the numerator of the fourth digit.",
+      "definitions": "Distributing the outer factor of two in the source exponent gives four times the index plus two, exactly the exponent in Lean.",
+      "dependencies": "Natural-number exponentiation defines the parameter and the fourth digit uses its exact coercion to a real number.",
+      "hypotheses": "The defining function is total on naturals, and the eventual statement uses only indices at least one through its positive threshold.",
+      "nonvacuity": "Every eligible index determines a positive parameter, so the sequence of parameter values persists arbitrarily far along the natural indices.",
+      "quantifiers": "The parameter is a deterministic function of each eligible natural index and carries no separate quantifier.",
+      "scope_and_credit": "Remark Three specifies the power-of-ten subsequence for the three displays, including the separately stated Q prefix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ceiling retains an integer value when its argument is already integral. The ellipsis introduces no fifth digit requirement.",
+      "clause": "four-printed-digits",
+      "conclusion": "The list puts the four source digits in the printed order. Each must equal the floor of its corresponding complete quotient of the negated root.",
+      "definitions": "The digits are four, seventy-five times ten to the power four times the index, three, and the ceiling of six times the parameter plus one hundred divided by thirty-five.",
+      "dependencies": "The digit definition depends on the prescribed parameter function and on the real ceiling whose integer output is embedded into the reals.",
+      "hypotheses": "The digits are evaluated with the prescribed natural index and the fourth uses real division before taking the integer ceiling.",
+      "nonvacuity": "The listed digits have positive values on the prescribed domain and the four-element list gives four actual floor equalities.",
+      "quantifiers": "The list is determined for each eligible index separately and the subsequent prefix predicate tests every one of its four positions.",
+      "scope_and_credit": "The four digits are those of the third display in Remark Three of the journal article by Kim and Stolarsky.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At position zero the input is returned exactly. The next three values are used only when the prefix predicate guarantees valid reciprocal steps.",
+      "clause": "complete-quotients",
+      "conclusion": "The successive complete quotients provide the values whose floors are compared with the four printed digits.",
+      "definitions": "The initial complete quotient is the real argument, and each successor is the inverse of the fractional part of the previous quotient.",
+      "dependencies": "The recursion uses the Mathlib fractional part, which is the real value minus its floor, and the real reciprocal.",
+      "hypotheses": "The use in the target sets the real argument to the negative of the root and separately requires the first three fractional parts to be nonzero.",
+      "nonvacuity": "The nonzero conditions prevent the totalized real inverse from treating a terminated expansion as if it had more digits.",
+      "quantifiers": "The recurrence defines a complete quotient at every natural position, with the prefix assertion using it at positions zero through three.",
+      "scope_and_credit": "The recurrence spells out the ordinary simple continued fraction of the negative root in the authors’ third display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At position three the digit must match, and the fractional part may vanish because there is no requested fifth digit.",
+      "clause": "prefix-termination",
+      "conclusion": "The predicate asserts a simple continued-fraction prefix of exactly the four specified positions, with any subsequent digits left free.",
+      "definitions": "At each position the floor of the corresponding complete quotient, embedded into the reals, equals the indexed digit in the list.",
+      "dependencies": "The predicate uses the local complete-quotient recursion and Mathlib’s integer floor, fractional part and list indexing.",
+      "hypotheses": "For the four-digit list the continuation test holds at positions zero, one and two, and enforces a nonzero fractional part at each.",
+      "nonvacuity": "The list has four entries, so the position bounds force each equality and all three constraints needed to reach the fourth digit.",
+      "quantifiers": "The prefix predicate checks each position below the length of the list and requires continuation only when a successor position is within the list.",
+      "scope_and_credit": "This captures the four written terms and the ellipsis in the original Q display, with ordinary simple continued-fraction termination.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c0501ceeaa952d517a562643f50ad09803ed15c403a206a5035562107a86fbe",
+  "repository": "lean4human/L4H-20261210-051031-829C-KimStolarskyEventualQPrefixConjecture",
+  "reviewer_operation": "site-review-37oq5mpW1rFMxqKOrd6FgbugjsDdsJIfFh8e4OvaW84",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original third display in Remark Three, with the near-root setup on printed pages five and six and the polynomial in Equation Seven, accounts for each obligation. The frozen statement includes a real root branch tending to minus four, every index at or above one common positive threshold for that branch, the exact power-of-ten parameter, the inclusive odd Q sum, the sign reversal, the four digits and the three required reciprocal steps. The opening conjecture sentence applies independently to the concrete Q assertion in that third display.",
+  "source_digest": "9027257da026526e664832e38dee07b00a12d116e0eda24241d584192e936cd4",
+  "target_id": "proposition"
+}

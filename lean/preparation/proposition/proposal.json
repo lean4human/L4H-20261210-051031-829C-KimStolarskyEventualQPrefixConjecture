@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider the Q clause of the three-prefix conjecture of Seon-Hong Kim and Kenneth B. Stolarsky. The question is whether there exist a sequence $q\\colon\\mathbb{N}\\to\\mathbb{R}$ and a natural threshold $N\\ge 1$ with $q_n\\to -4$ such that, for every $n\\ge N$, setting $m=10^{2(2n+1)}=10^{4n+2}$ gives $Q_m(q_n)=0$ and the simple continued fraction of $-q_n$ begins with",
+      "id": "eventual-root-branch",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (q : ℕ → ℝ) (N : ℕ),\n    1 ≤ N ∧ Tendsto q atTop (𝓝 (-4)) ∧\n      ∀ n, N ≤ n →\n        qPrefixExpr (qParameter n) (q n) = 0 ∧\n          qHasPrefix (-q n) (qDigits n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$Q_m(x)=x\\sum_{j=0}^{m}(4j+1+jx)\\bigl((j+1)(j-2)+j^2x\\bigr)-x^2+x^3$$",
+      "id": "odd-q-polynomial",
+      "lean_fragment": "noncomputable def qPrefixExpr (m : ℕ) (x : ℝ) : ℝ :=\n  x * (∑ j ∈ Finset.Icc 0 m,\n    (4 * (j : ℝ) + 1 + (j : ℝ) * x) *\n      (((j : ℝ) + 1) * ((j : ℝ) - 2) + (j : ℝ) ^ 2 * x)) - x ^ 2 + x ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m=10^{2(2n+1)}=10^{4n+2}$",
+      "id": "parameter-subsequence",
+      "lean_fragment": "def qParameter (n : ℕ) : ℕ := 10 ^ (4 * n + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\left[4;\\,75\\cdot10^{4n},\\,3,\\,\\left\\lceil\\frac{6m+100}{35}\\right\\rceil,\\,\\ldots\\right]$$",
+      "id": "four-printed-digits",
+      "lean_fragment": "noncomputable def qDigits (n : ℕ) : List ℝ :=\n  [4, 75 * 10 ^ (4 * n), 3,\n    ((⌈(6 * (qParameter n : ℝ) + 100) / 35⌉ : ℤ) : ℝ)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ is natural and $q_n$ is real. For each $n\\ge N$, the parameter is $m=10^{4n+2}$ and the sum defining $Q_m$ includes both $j=0$ and $j=m$. Start with the complete quotient $c_0=-q_n$. The digit at zero-based position $i$ is $\\lfloor c_i\\rfloor$, and $c_{i+1}=1/(c_i-\\lfloor c_i\\rfloor)$ for $i=0,1,2$. These three denominators must be nonzero. Termination at the fourth digit is allowed.",
+      "id": "complete-quotients",
+      "lean_fragment": "noncomputable def qCompleteQuotient (x : ℝ) : ℕ → ℝ\n  | 0 => x\n  | i + 1 => (Int.fract (qCompleteQuotient x i))⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first three complete quotients must have nonzero fractional parts. The tail after the fourth digit is unrestricted.",
+      "id": "prefix-termination",
+      "lean_fragment": "def qHasPrefix (x : ℝ) (digits : List ℝ) : Prop :=\n  ∀ i (hi : i < digits.length),\n    ((⌊qCompleteQuotient x i⌋ : ℤ) : ℝ) = digits.get ⟨i, hi⟩ ∧\n      (i + 1 < digits.length → Int.fract (qCompleteQuotient x i) ≠ 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6e62d8102c1953f2e13c29fe2601dd0e8bee7bbb",
+  "reading": {
+    "en": {
+      "contribution": "The target states the third conjectured prefix for the odd termination Q expression. It asks for a real sequence tending to minus four and a positive natural threshold from which every index gives both a root and the four specified partial quotients.",
+      "credit": "Seon-Hong Kim and Kenneth B. Stolarsky proposed the Q clause. The first preprint records it in Remark Four and the journal article in Remark Three. Trureturing’s fixed theorem refutes this clause by excluding the prefix at the index three times any proposed threshold plus two.",
+      "motivation": "For a rapidly increasing sequence of parameters, Kim and Stolarsky studied continued fractions of the negatives of roots near minus four. They observed large partial quotients and conjectured explicit prefixes for three expressions in the odd termination case.",
+      "statement": "Consider the Q clause of the three-prefix conjecture of Seon-Hong Kim and Kenneth B. Stolarsky. The question is whether there exist a sequence $q\\colon\\mathbb{N}\\to\\mathbb{R}$ and a natural threshold $N\\ge 1$ with $q_n\\to -4$ such that, for every $n\\ge N$, setting $m=10^{2(2n+1)}=10^{4n+2}$ gives $Q_m(q_n)=0$ and the simple continued fraction of $-q_n$ begins with\n\n$$\\left[4;\\,75\\cdot10^{4n},\\,3,\\,\\left\\lceil\\frac{6m+100}{35}\\right\\rceil,\\,\\ldots\\right]$$\n\nwhere\n\n$$Q_m(x)=x\\sum_{j=0}^{m}(4j+1+jx)\\bigl((j+1)(j-2)+j^2x\\bigr)-x^2+x^3$$\n\nThe first three complete quotients must have nonzero fractional parts. The tail after the fourth digit is unrestricted.",
+      "title": "Kim–Stolarsky's eventual Q-prefix conjecture"
+    },
+    "zh": {
+      "contribution": "目标陈述奇终止 Q 表达式对应的第三个前缀猜想，询问是否存在趋于负四的实数列及一个正自然数阈值，使得从该阈值起每个指标同时满足根方程和指定的四个部分商。",
+      "credit": "Seon-Hong Kim 与 Kenneth B. Stolarsky 提出了 Q 子句，首版预印本载于备注四，期刊版载于备注三。Trureturing 的固定定理在任意候选阈值的三倍加二处排除该前缀，从而否证该子句。",
+      "motivation": "Kim 与 Stolarsky 考察了参数快速增长时接近负四的根取相反数后的简单连分数。他们观察到较大的部分商，并为奇终止情况下的三个表达式各给出一组猜想前缀。",
+      "statement": "是否存在数列 $q\\colon\\mathbb{N}\\to\\mathbb{R}$ 和自然数阈值 $N\\ge 1$，使得 $q_n\\to -4$，并且对每个 $n\\ge N$，令 $m=10^{2(2n+1)}=10^{4n+2}$ 后都有 $Q_m(q_n)=0$，且 $-q_n$ 的简单连分数具有如下前缀？\n\n$$\\left[4;\\,75\\cdot10^{4n},\\,3,\\,\\left\\lceil\\frac{6m+100}{35}\\right\\rceil,\\,\\ldots\\right]$$\n\n其中\n\n$$Q_m(x)=x\\sum_{j=0}^{m}(4j+1+jx)\\bigl((j+1)(j-2)+j^2x\\bigr)-x^2+x^3$$\n\n前三个完全商的分数部分必须非零。第四项之后的尾部不受限制。",
+      "title": "Kim–Stolarsky 的最终 Q 前缀猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051031-829C-KimStolarskyEventualQPrefixConjecture",
+  "review_scope": {
+    "boundary_cases": "The threshold index is included. The summation includes zero and the parameter itself. Three reciprocals must be well defined, and a continued fraction may terminate at its fourth digit.",
+    "correspondence": {
+      "conclusion": "At every index from the threshold onward the same sequence value must be a root of the odd Q expression and its negative must have the four displayed digits.",
+      "correspondence": "The limit, eventual conjunction, inclusive finite sum, parameter exponent, initial sign, four digits and nonzero remainders through the transition to the fourth digit have corresponding clauses in the frozen Lean target.",
+      "definitions": "The odd Q expression is the right side of Equation Seven. Its finite sum uses both endpoints and real subtraction. The complete quotients use the successive floors and inverses of nonzero fractional parts.",
+      "hypotheses": "The witness is a natural indexed real sequence tending to minus four with a positive natural threshold. For each index at or above that threshold the parameter is on the paper’s prescribed subsequence.",
+      "reviewer": "site-review-37oq5mpW1rFMxqKOrd6FgbugjsDdsJIfFh8e4OvaW84",
+      "scope": "The target covers the original Q display in isolation. The first and second displays concern the odd L and R expressions and the following comparisons and even termination observation have separate scopes.",
+      "source_statement": "Kim and Stolarsky’s journal article, printed page six, Remark Three, gives the third display under their conjecture for large positive indices. Theorem One and Equation Seven on page five identify the odd termination expression."
+    },
+    "dependencies": "The target imports Mathlib for finite sums, the real number operations, floor, fractional part, ceiling and filter convergence. Its definitions are local to the target.",
+    "domains": "The threshold, sequence indices, sum indices and parameter are natural numbers. The sequence values, complete quotients and polynomial variables are real and the floor and ceiling produce integers before being embedded in the reals.",
+    "nonvacuity": "Every natural threshold has later indices, and the four-element digit list gives four substantive floor constraints. The conjecture asks for actual joint witnesses rather than a conditional about an assumed root.",
+    "preparer": "site-publication-6e62d8102c1953f2e13c29fe2601dd0e8bee7bbb",
+    "reviewer": "site-review-37oq5mpW1rFMxqKOrd6FgbugjsDdsJIfFh8e4OvaW84",
+    "source_sha256": "9027257da026526e664832e38dee07b00a12d116e0eda24241d584192e936cd4",
+    "target_digest": "56ca7b6ffe6d9d2b16e2aa86eab7fdbce13d8c0b51890d2f0a81f94dd3d083e3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seon-Hong Kim",
+      "Kenneth B. Stolarsky"
+    ],
+    "locator": "Printed page six, Remark Three, third continued-fraction display for the odd Q expression. The polynomial is defined in Equation Seven of Theorem One on printed page five.",
+    "path": "README.md",
+    "prior_credit": "Trureturing’s fixed declaration refutes the frozen Q clause by ruling out the printed prefix at every index that leaves remainder two on division by three. Kim and Stolarsky gave the Q display as part of their three-prefix conjecture in their first preprint and retained it in the journal article.",
+    "revision": "6e62d8102c1953f2e13c29fe2601dd0e8bee7bbb",
+    "sha256": "9027257da026526e664832e38dee07b00a12d116e0eda24241d584192e936cd4"
+  },
+  "source_digest": "9027257da026526e664832e38dee07b00a12d116e0eda24241d584192e936cd4",
+  "sources": {
+    "README.md": {
+      "sha256": "9027257da026526e664832e38dee07b00a12d116e0eda24241d584192e936cd4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Topology\n\nnoncomputable def qPrefixExpr (m : ℕ) (x : ℝ) : ℝ :=\n  x * (∑ j ∈ Finset.Icc 0 m,\n    (4 * (j : ℝ) + 1 + (j : ℝ) * x) *\n      (((j : ℝ) + 1) * ((j : ℝ) - 2) + (j : ℝ) ^ 2 * x)) - x ^ 2 + x ^ 3\n\ndef qParameter (n : ℕ) : ℕ := 10 ^ (4 * n + 2)\n\nnoncomputable def qCompleteQuotient (x : ℝ) : ℕ → ℝ\n  | 0 => x\n  | i + 1 => (Int.fract (qCompleteQuotient x i))⁻¹\n\nnoncomputable def qDigits (n : ℕ) : List ℝ :=\n  [4, 75 * 10 ^ (4 * n), 3,\n    ((⌈(6 * (qParameter n : ℝ) + 100) / 35⌉ : ℤ) : ℝ)]\n\ndef qHasPrefix (x : ℝ) (digits : List ℝ) : Prop :=\n  ∀ i (hi : i < digits.length),\n    ((⌊qCompleteQuotient x i⌋ : ℤ) : ℝ) = digits.get ⟨i, hi⟩ ∧\n      (i + 1 < digits.length → Int.fract (qCompleteQuotient x i) ≠ 0)\n\ndef wishpool_target_prop : Prop :=\n  ∃ (q : ℕ → ℝ) (N : ℕ),\n    1 ≤ N ∧ Tendsto q atTop (𝓝 (-4)) ∧\n      ∀ n, N ≤ n →\n        qPrefixExpr (qParameter n) (q n) = 0 ∧\n          qHasPrefix (-q n) (qDigits n)\n",
+    "state": "preparing",
+    "target_digest": "56ca7b6ffe6d9d2b16e2aa86eab7fdbce13d8c0b51890d2f0a81f94dd3d083e3"
+  },
+  "target_id": "proposition"
+}

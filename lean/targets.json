@@ -24,6 +24,30 @@
           "value": "该猜想询问 Q 的根分支是否能沿给定的快速增长参数序列最终带有论文所印出的四项连分数前缀。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold index is included. The summation includes zero and the parameter itself. Three reciprocals must be well defined, and a continued fraction may terminate at its fourth digit.",
+        "correspondence": {
+          "conclusion": "At every index from the threshold onward the same sequence value must be a root of the odd Q expression and its negative must have the four displayed digits.",
+          "correspondence": "The limit, eventual conjunction, inclusive finite sum, parameter exponent, initial sign, four digits and nonzero remainders through the transition to the fourth digit have corresponding clauses in the frozen Lean target.",
+          "definitions": "The odd Q expression is the right side of Equation Seven. Its finite sum uses both endpoints and real subtraction. The complete quotients use the successive floors and inverses of nonzero fractional parts.",
+          "hypotheses": "The witness is a natural indexed real sequence tending to minus four with a positive natural threshold. For each index at or above that threshold the parameter is on the paper’s prescribed subsequence.",
+          "reviewer": "site-review-37oq5mpW1rFMxqKOrd6FgbugjsDdsJIfFh8e4OvaW84",
+          "scope": "The target covers the original Q display in isolation. The first and second displays concern the odd L and R expressions and the following comparisons and even termination observation have separate scopes.",
+          "source_statement": "Kim and Stolarsky’s journal article, printed page six, Remark Three, gives the third display under their conjecture for large positive indices. Theorem One and Equation Seven on page five identify the odd termination expression."
+        },
+        "dependencies": "The target imports Mathlib for finite sums, the real number operations, floor, fractional part, ceiling and filter convergence. Its definitions are local to the target.",
+        "domains": "The threshold, sequence indices, sum indices and parameter are natural numbers. The sequence values, complete quotients and polynomial variables are real and the floor and ceiling produce integers before being embedded in the reals.",
+        "evidence": {
+          "audit_sha256": "34682c0bd52f577a39abe81866e8dd2f5e9ce1c6f54308a5d7e31bfa59d3178e",
+          "owner_pull_request": 2,
+          "proposal_sha256": "7c0501ceeaa952d517a562643f50ad09803ed15c403a206a5035562107a86fbe"
+        },
+        "nonvacuity": "Every natural threshold has later indices, and the four-element digit list gives four substantive floor constraints. The conjecture asks for actual joint witnesses rather than a conditional about an assumed root.",
+        "preparer": "site-publication-6e62d8102c1953f2e13c29fe2601dd0e8bee7bbb",
+        "reviewer": "site-review-37oq5mpW1rFMxqKOrd6FgbugjsDdsJIfFh8e4OvaW84",
+        "source_sha256": "9027257da026526e664832e38dee07b00a12d116e0eda24241d584192e936cd4",
+        "target_digest": "56ca7b6ffe6d9d2b16e2aa86eab7fdbce13d8c0b51890d2f0a81f94dd3d083e3"
+      },
       "source": {
         "authors": [
           "Seon-Hong Kim",
@@ -35,7 +59,7 @@
         "revision": "6e62d8102c1953f2e13c29fe2601dd0e8bee7bbb",
         "sha256": "9027257da026526e664832e38dee07b00a12d116e0eda24241d584192e936cd4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "56ca7b6ffe6d9d2b16e2aa86eab7fdbce13d8c0b51890d2f0a81f94dd3d083e3"
     }
   }
