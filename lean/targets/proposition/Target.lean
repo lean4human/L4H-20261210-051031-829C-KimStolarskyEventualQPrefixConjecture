@@ -1,17 +1,20 @@
 import Mathlib
 
-def qPrefixExpr (m : ℕ) (x : ℝ) : ℝ :=
-  x * (∑ j in Finset.Icc 0 m,
+open Filter
+open scoped Topology
+
+noncomputable def qPrefixExpr (m : ℕ) (x : ℝ) : ℝ :=
+  x * (∑ j ∈ Finset.Icc 0 m,
     (4 * (j : ℝ) + 1 + (j : ℝ) * x) *
       (((j : ℝ) + 1) * ((j : ℝ) - 2) + (j : ℝ) ^ 2 * x)) - x ^ 2 + x ^ 3
 
 def qParameter (n : ℕ) : ℕ := 10 ^ (4 * n + 2)
 
-def qCompleteQuotient (x : ℝ) : ℕ → ℝ
+noncomputable def qCompleteQuotient (x : ℝ) : ℕ → ℝ
   | 0 => x
   | i + 1 => (Int.fract (qCompleteQuotient x i))⁻¹
 
-def qDigits (n : ℕ) : List ℝ :=
+noncomputable def qDigits (n : ℕ) : List ℝ :=
   [4, 75 * 10 ^ (4 * n), 3,
     ((⌈(6 * (qParameter n : ℝ) + 100) / 35⌉ : ℤ) : ℝ)]
 

@@ -28,7 +28,7 @@ Location: Integers 26 (2026), A98, Remark 3, printed p. 6, third continued-fract
 
 The fixed TrureTuring declaration D5/S1/Depth/ContinuedFractions/KimStolarskyQPrefixRefutation.result refutes this exact existential target at the indices $n=3t+2$. Its Lean source is fixed at dev revision 60e05b8f00446405fcf3d4251896a4c004852ef7. The source paper remains credited as the origin of the conjectural statement.
 
-Previous manuscript commit: `48379264970c9d275b56e8e3b4fad39836da283d`
+Previous manuscript commit: `a2aee3d5e64d5c8dddb68547f575e2c0ade26e96`
 
 ## 中文题面
 
