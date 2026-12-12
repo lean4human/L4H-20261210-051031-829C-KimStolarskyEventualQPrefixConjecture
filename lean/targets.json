@@ -32,8 +32,8 @@
         "locator": "Printed page six, Remark Three, third continued-fraction display for the odd Q expression. The polynomial is defined in Equation Seven of Theorem One on printed page five.",
         "path": "README.md",
         "prior_credit": "Trureturing’s fixed declaration refutes the frozen Q clause by ruling out the printed prefix at every index that leaves remainder two on division by three. Kim and Stolarsky gave the Q display as part of their three-prefix conjecture in their first preprint and retained it in the journal article.",
-        "revision": "153ba6f0ebc929fdec50be2e74e06844634836ac",
-        "sha256": "db52911addad4fbbd01243947a7eb924248d48582aff6e79c1e3b3ec5bfe15a8"
+        "revision": "6e62d8102c1953f2e13c29fe2601dd0e8bee7bbb",
+        "sha256": "9027257da026526e664832e38dee07b00a12d116e0eda24241d584192e936cd4"
       },
       "state": "preparing",
       "target_digest": "56ca7b6ffe6d9d2b16e2aa86eab7fdbce13d8c0b51890d2f0a81f94dd3d083e3"
